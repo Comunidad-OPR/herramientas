@@ -1,0 +1,17 @@
+{
+  "name": "opr-clientes",
+  "version": "1.0.0",
+  "description": "Recupera a los que dejaron de venir, contesta mensajes y reseñas, escribe como tú y haz piezas con tu marca. Cinco skills y dos agentes: mensajes y seguimiento.",
+  "author": {
+    "name": "OPR Solutions",
+    "url": "https://oprsolutions.mx"
+  },
+  "homepage": "https://oprsolutions.mx",
+  "license": "MIT",
+  "keywords": [
+    "español",
+    "negocios",
+    "mexico",
+    "pymes"
+  ]
+}

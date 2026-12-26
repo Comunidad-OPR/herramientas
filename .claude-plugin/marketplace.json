@@ -1,0 +1,30 @@
+{
+  "name": "opr-solutions",
+  "owner": {
+    "name": "OPR Solutions",
+    "url": "https://oprsolutions.mx"
+  },
+  "metadata": {
+    "description": "Skills y agentes gratis de OPR Solutions para su comunidad"
+  },
+  "plugins": [
+    {
+      "name": "opr-clientes",
+      "source": "./plugins/opr-clientes",
+      "description": "Recupera a los que dejaron de venir, contesta mensajes y reseñas, escribe como tú y haz piezas con tu marca. Cinco skills y dos agentes: mensajes y seguimiento.",
+      "category": "productivity"
+    },
+    {
+      "name": "opr-numeros",
+      "source": "./plugins/opr-numeros",
+      "description": "Qué pedir, cuánto te deja cada cosa, qué revisar antes de firmar y qué quedó de la junta. Cuatro skills y los agentes comprador y corte-del-lunes.",
+      "category": "productivity"
+    },
+    {
+      "name": "opr-seguridad",
+      "source": "./plugins/opr-seguridad",
+      "description": "Tapa datos personales, revisa skills antes de instalarlas, prueba un bot antes de pagarlo. Tres skills y los agentes guardian y revisor.",
+      "category": "productivity"
+    }
+  ]
+}

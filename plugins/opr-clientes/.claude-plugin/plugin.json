@@ -1,6 +1,6 @@
 {
   "name": "opr-clientes",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "Recupera a los que dejaron de venir, contesta mensajes y reseñas, escribe como tú y haz piezas con tu marca. Cinco skills y dos agentes: mensajes y seguimiento.",
   "author": {
     "name": "OPR Solutions",

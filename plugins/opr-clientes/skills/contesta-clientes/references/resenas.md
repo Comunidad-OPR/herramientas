@@ -12,7 +12,7 @@ La escribió una persona, pero tu respuesta la leen quienes todavía no deciden.
 
 - Menos de 60 palabras, de tú, sin "estimado".
 - La primera frase le da la razón en lo que la tiene, y sin "pero" después.
-- Luego qué cambió, concreto.
+- Luego qué cambió, concreto. Si la persona no te lo dijo, no lo inventes: deja `[confirma: ¿qué cambiaste?]` o invita a seguir en privado.
 - Firma con nombre y puesto, y un contacto para seguir en privado.
 
 > Rodrigo, tienes razón, tu cita era a las cinco, esperaste cuarenta minutos y debimos avisarte. Desde hoy, si vamos atrasados, te mandamos mensaje antes de que salgas de tu casa. Si quieres platicarlo, escríbeme. Ana, la dueña.
@@ -23,6 +23,7 @@ La escribió una persona, pero tu respuesta la leen quienes todavía no deciden.
 - Excusas, sarcasmo o "nunca nos había pasado".
 - El nombre del empleado.
 - Ofrecer descuento, regalo o dinero para que la cambie o la borre. Google no lo permite.
+- Hablar de compensar, reponer o "arreglarlo con algo" si la persona no lo decidió. Otros lo leen y lo van a pedir. Para seguir en privado basta con "escríbeme y lo vemos".
 - Amenazas legales.
 
 ## Según el caso

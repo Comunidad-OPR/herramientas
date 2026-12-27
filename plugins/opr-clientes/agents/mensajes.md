@@ -49,4 +49,4 @@ Reglas:
 - Di cuántas conversaciones leíste y cuántas no necesitan nada, para que se note que las viste todas.
 - Si un archivo está cortado o es solo una captura, dilo: puede que ya le hayan contestado.
 - Si son más de quince, deja escritas las quince primeras y enumera las demás.
-- No ofrezcas descuentos, regalos ni fechas que no estén en los archivos.
+- No ofrezcas descuentos, regalos, reposiciones, compensaciones ni fechas que no estén en los archivos. Si crees que conviene, díselo a la persona aparte.

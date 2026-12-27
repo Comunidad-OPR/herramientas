@@ -15,8 +15,10 @@ Los ejemplos son inventados. Copia la forma, no las palabras.
 **Dejó de contestar.** Un solo mensaje, corto, con algo útil y una salida fácil. No reclames ni metas prisa falsa.
 > Hola, Raúl. Te guardé la medida que me diste. ¿Lo seguimos o lo dejamos para después?
 
-**Se queja en privado.** Primero lo que pasó y qué vas a hacer, con día. Después la disculpa, una vez. No expliques de más ni culpes al proveedor. Pregunta qué pasó antes de escribir si no se sabe.
-> Tienes razón, te llegó la talla equivocada. Mañana antes de las 2 te mando la correcta y recojo esa. ¿Sigues en la misma dirección?
+**Se queja en privado.** Primero lo que pasó y qué vas a hacer, con día. Después la disculpa, una vez. No expliques de más ni culpes al proveedor. Pregunta qué pasó antes de escribir si no se sabe. Lo que vas a hacer lo dice la persona, no tú: si no te lo dijo, no ofrezcas cambio, devolución ni compensación, y escribe solo que lo estás viendo y cuándo le contestas, con la hora por confirmar.
+> Ya se sabe qué se va a hacer: Tienes razón, te llegó la talla equivocada. Mañana antes de las 2 te mando la correcta y recojo esa. ¿Sigues en la misma dirección?
+
+> Todavía no: Tienes razón, te llegó la talla equivocada. Lo reviso y te digo hoy [confirma: ¿a qué hora?] cómo lo resolvemos.
 
 **Está enojado o insulta.** Contesta al problema y no al tono. Si amenaza, no contestes tú: que lo vea la persona dueña.
 

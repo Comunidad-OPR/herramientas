@@ -32,7 +32,7 @@ Lee `references/casos.md` para precio, regateo, queja, cliente que dejó de cont
 - Del largo que se contesta por ese medio. En WhatsApp, de dos a cinco renglones.
 - Un solo siguiente paso, fácil de contestar: "¿Te lo aparto para el sábado?"
 - Con sus palabras, si las conoces. Sin "estimado cliente", "con gusto le informo" ni "quedamos a sus órdenes para cualquier duda o aclaración".
-- Sin prometer lo que nadie autorizó: descuentos, fechas, devoluciones, garantías.
+- Sin prometer ni insinuar lo que nadie autorizó: descuentos, fechas, devoluciones, garantías, reposiciones o cortesías. Tampoco "queremos compensarte", "te lo reponemos" o "la próxima va por nuestra cuenta": el cliente lo lee como promesa y se la va a cobrar al negocio. Si crees que conviene ofrecer algo, díselo a la persona en "Antes de mandarla" y que ella decida; en la respuesta no va.
 
 ## Cómo contestar
 

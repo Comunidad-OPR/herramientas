@@ -41,7 +41,7 @@ Una **skill** es una carpeta con instrucciones que le enseña a la IA a hacer bi
 **En Claude**
 
 1. Toca Descargar en la tabla y no lo descomprimas.
-2. Entra a [claude.ai](https://claude.ai) desde tu computadora. En **Settings > Capabilities**, revisa que esté prendido **Code execution and file creation**.
+2. Entra a [claude.ai](https://claude.ai) desde tu computadora. En **Settings > Capabilities**, revisa que esté prendido **Code execution and file creation** (en algunas cuentas se llama **Create and edit files**).
 3. Abre **Plugins**, luego **Add** y **Upload plugin**, y sube el ZIP. Si todavía te aparece **Customize**, entra ahí a **Skills**, toca **+**, **Create skill** y **Upload a skill**.
 
 Después abre un chat, sube tus archivos y llámala por su nombre: *"Usa la skill pide-a-tiempo y dime qué tengo que pedir"*. También sale en la lista cuando escribes `/`.

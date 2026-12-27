@@ -29,7 +29,7 @@ Una **skill** es una carpeta con instrucciones que le enseña a la IA a hacer bi
 
 | Skill | Para qué sirve |
 |---|---|
-| [**Tapa tus datos**](https://github.com/Comunidad-OPR/tapa-tus-datos)<br>[Descargar](https://github.com/Comunidad-OPR/herramientas/releases/latest/download/tapa-tus-datos.zip) | Una copia de tu archivo sin los datos personales de tus clientes |
+| [**Tapa tus datos**](https://github.com/Comunidad-OPR/tapa-tus-datos)<br>[Descargar](https://github.com/Comunidad-OPR/herramientas/releases/latest/download/tapa-tus-datos.zip) | Te ayuda a tapar los datos de tus clientes antes de compartir un archivo |
 | [**Revisa antes de instalar**](https://github.com/Comunidad-OPR/revisa-antes-de-instalar)<br>[Descargar](https://github.com/Comunidad-OPR/herramientas/releases/latest/download/revisa-antes-de-instalar.zip) | Qué hace de verdad una skill o un plugin que te bajaste |
 | [**Prueba tu agente**](https://github.com/Comunidad-OPR/prueba-tu-agente)<br>[Descargar](https://github.com/Comunidad-OPR/herramientas/releases/latest/download/prueba-tu-agente.zip) | Qué preguntarle a un bot antes de pagarlo, y cómo calificarlo |
 | [**Todo Seguridad**](https://github.com/Comunidad-OPR/seguridad)<br>[Descargar](https://github.com/Comunidad-OPR/herramientas/releases/latest/download/opr-seguridad.zip) | Las 3 skills y los agentes guardian y revisor |
@@ -100,7 +100,7 @@ Aun así se pueden equivocar. Cada página dice **qué no hace** esa skill, y co
 
 ## Tus datos
 
-Los programas de estas skills no se conectan a internet y no nos mandan nada. Lo que subes al chat sí lo recibe Claude o ChatGPT, según cuál uses, así que quita lo que no haga falta. Para eso está [Tapa tus datos](https://github.com/Comunidad-OPR/tapa-tus-datos). Y antes de instalar cualquiera, incluidas las nuestras, puedes pasarla por [Revisa antes de instalar](https://github.com/Comunidad-OPR/revisa-antes-de-instalar).
+Los programas de estas skills no se conectan a internet y no nos mandan nada. Lo que subes al chat sí lo recibe Claude o ChatGPT, según cuál uses, así que quita lo que no haga falta. Para eso te ayuda [Tapa tus datos](https://github.com/Comunidad-OPR/tapa-tus-datos). Y antes de instalar cualquiera, incluidas las nuestras, puedes pasarla por [Revisa antes de instalar](https://github.com/Comunidad-OPR/revisa-antes-de-instalar).
 
 ## Que te avise cuando haya algo nuevo
 

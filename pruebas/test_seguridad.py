@@ -1,7 +1,8 @@
 """Tapa tus datos y Revisa antes de instalar, con datos y programas inventados. Nada de esto se ejecuta."""
 import json, stat, unittest, zipfile
+from pathlib import Path
 from openpyxl import Workbook, load_workbook
-from base import Base
+from base import RAIZ, Base
 
 TEL, RFC, CURP, MAIL = "81 1234 5678", "GAPL850712AB1", "GAPL850712MNLRRP09", "lupita@ejemplo.com"
 TARJETA, CLABE = "4111 1111 1111 1111", "012345678901234567"
@@ -71,6 +72,115 @@ class Tapa(Base):
     def test_dejar(self):
         a = self.d / "n.txt"; a.write_text(f"Nuestro número es {TEL}"); self.corre(a, "--salida", self.d / "s", "--dejar", TEL)
         self.assertIn(TEL, (self.d / "s/copia-tapada.txt").read_text())
+
+    # Casos que se escapaban en la versión 1.0.2. "Yul Brix" y "Zed" no están en la lista de nombres frecuentes, a propósito.
+    def copia(self, a, *m):
+        r = self.corre(a, "--salida", self.d / "sale", *m); p = Path(r["copia"])
+        self.assertTrue(r["revisar_antes_de_compartir"]); self.assertIn("No se puede asegurar", r["avisos"][-1])
+        if p.suffix != ".xlsx":
+            return p.read_text("utf-8-sig"), r
+        return "\n".join("|".join("" if c.value is None else str(c.value) for c in f) for h in load_workbook(p) for f in h), r
+
+    def tx(self, t, *m, nombre="n.txt"):
+        a = self.d / nombre; a.write_text(t, encoding="utf-8"); return self.copia(a, *m)
+
+    def hojas(self, *hs):
+        l = Workbook(); l.remove(l.active)
+        for h in hs:
+            s = l.create_sheet(); [s.append(f) for f in h]
+        l.save(self.d / "h.xlsx"); return self.copia(self.d / "h.xlsx")
+
+    def test_claves_en_texto(self):
+        for t, x in (("contraseña: girasol", "girasol"), ("mi clave es Margarita", "Margarita"), ("La contraseña del wifi es girasol.", "girasol"),
+                     ("La clave es girasol.", "girasol"), ("Contraseña temporal: luna llena", "llena"), ("DB_PASSWORD=girasol7", "girasol7"), ("DB_PASSWORD=Secreta!2026", "Secreta"),
+                     ('{"password": "mi perro azul"}', "perro"), ("postgres://ana:girasol@db.ejemplo.com/x", "girasol")):
+            for n in ("n.txt", ".env"):
+                with self.subTest(t, n=n):
+                    c, r = self.tx(t, nombre=n); self.assertNotIn(x, c); self.assertIn("[CLAVE 1]", c); self.assertTrue(r["encontro_claves"])
+        for t in ("La contraseña es muy importante.", "La clave es vender más.", "Clave de producto: A-100"):
+            self.assertEqual(self.tx(t)[0], t)
+
+    def test_telefonos_cortos_y_de_fuera(self):
+        for t, q in (("Tel 010 2030", "Tel [TELEFONO 1]"), ("Tel +1 212 555 0100", "Tel [TELEFONO 1]"), ("Llamar al 5550 1020", "Llamar al [TELEFONO 1]")):
+            self.assertEqual(self.tx(t)[0], q)
+        t = "Pedido 1234567, total 1020304. Llamar 2026-12-27"; self.assertEqual(self.tx(t)[0], t)
+        c, r = self.tx("ok\nCaja 555 0101"); self.assertEqual(r["por_revisar"], [{"que": "posible teléfono", "cuantos": 1, "donde": ["renglón 2"]}])
+
+    def test_direcciones(self):
+        for t in ("Av Juárez 5", "c. Pino 4", "Pino 4, col. Centro", "Calle Pino s/n", "Av. Hidalgo #123, Col. Centro", "Dirección: Pino 4", "Pino 4 int 2", "Av. Gral. Hidalgo 5"):
+            with self.subTest(t):
+                c, _ = self.tx(t); self.assertIn("[DIRECCION 1]", c); self.assertNotRegex(c, "Pino|Juárez|Hidalgo|Centro")
+        t = "El paseo dura 3 horas, el camino es de 5 km y vendimos 120 cajas en León."; self.assertEqual(self.tx(t)[0], t)
+        self.assertEqual(self.tx("Vive en la calle Pino")[1]["por_revisar"][0]["que"], "posible dirección")
+
+    def test_nombres_de_columna(self):
+        for e in ("Cliente", "Clientes", "Destinatario", "Persona", "Quien recibe", "Proveedor", "Apellidos", "Nombres", "Nombre y número", "CLIENTE:"):
+            with self.subTest(e):
+                c, _ = self.copia(self.csv("c.csv", ("Folio", e, "Total"), [(1, "Yul Brix", 300), (2, "Zed", 200)]))
+                self.assertNotRegex(c, "Yul|Brix|Zed"); self.assertIn("300", c); self.assertIn("200", c)
+
+    def test_una_sola_columna(self):
+        self.assertNotRegex(self.tx("Cliente\nYul Brix\nZed\nFonda El Sol\n", nombre="c.csv")[0], "Yul|Zed|Fonda")
+        self.assertNotIn("2030", self.tx("Teléfono\n010 2030\n", nombre="c.csv")[0])
+        self.assertNotRegex(self.hojas([["Lista de clientes"], ["Yul Brix"], ["Zed"]])[0], "Yul|Zed")
+
+    def test_titulos_raros(self):
+        largo = "Observaciones que dejó quien recibió el pedido en su casa"
+        c, _ = self.copia(self.csv("c.csv", ("Cliente", "Dirección", largo, "Total"), [("Yul Brix", "Pino 4", "Zed pidió rosas", 300), ("Zed", "Pino 5", "ok", 20)]))
+        self.assertNotRegex(c, "Yul|Zed|Pino"); self.assertIn("] pidió rosas,300", c)
+        self.assertEqual(self.hojas([["Cliente", 2026], ["Yul Brix", 300]])[0], "Cliente|2026\n[CLIENTE 1]|300")
+        self.assertNotRegex(self.hojas([["renglón", i] for i in range(40)] + [["Cliente", "Total"], ["Yul Brix", 30]])[0], "Yul")
+        self.assertNotRegex(self.hojas([["Reporte de clientes", "Marzo"], ["Folio", "Cliente"], [1, "Yul Brix"]])[0], "Yul")
+        c, _ = self.hojas([["Cliente", "Total"], ["Yul Brix", 1]] + [[], ["Producto", "Proveedor"], ["Harina", "Zed Uno"]]); self.assertNotRegex(c, "Yul|Zed"); self.assertIn("Harina", c)
+        c, _ = self.hojas([["Cliente", "Yul Brix"], ["Teléfono", "010 2030"], ["Total", 300]]); self.assertEqual(c, "Cliente|[CLIENTE 1]\nTeléfono|[TELEFONO 1]\nTotal|300")
+
+    def test_entre_hojas_y_notas(self):
+        c, _ = self.hojas([["Notas"], ["Hablar con Yul Brix"], ["zed debe"]], [["Cliente"], ["Yul Brix"], ["Zed"]]); self.assertNotRegex(c, "(?i)yul|zed")
+        c, _ = self.copia(self.csv("c.csv", ("Cliente", "Notas"), [("Lupita Garza", "Lupita pidió rosas"), ("Rosa Leal", "Rosa pidió rosas"), ("Zed", "Zed paga")]))
+        self.assertNotRegex(c, "Lupita|Rosa |Zed"); self.assertEqual(c.count("pidió rosas"), 2)
+
+    def test_nombre_y_apellidos(self):
+        c, _ = self.copia(self.csv("c.csv", ("Nombre", "Apellidos", "Notas"), [("Ana", "Brix", "Ana Brix paga"), ("Ana", "Soto", "ok")]))
+        self.assertEqual(c.splitlines()[1:], ["[CLIENTE 1],[APELLIDO 1],[CLIENTE 1] paga", "[CLIENTE 2],[APELLIDO 2],ok"])
+
+    def test_texto_sin_dar_nombres(self):
+        c, r = self.tx("Marta Ríos quiere rosas, Raúl Soto 3 cajas y Ana Cruz nada.\nCliente: Yul Brix\nVino Pepe")
+        self.assertNotRegex(c, "Marta|Raúl|Soto|Ana|Yul"); self.assertIn("quiere rosas", c)
+        self.assertIn({"que": "posible nombre", "cuantos": 1, "donde": ["renglón 3"]}, r["por_revisar"]); self.assertTrue(any("--nombre" in a for a in r["avisos"]))
+        c, _ = self.tx("[27/12/26, 10:15 a.m.] Yul Brix: hola\n12/27/26, 10:17 - Zed: ok\n"); self.assertNotRegex(c, "Yul|Zed"); self.assertIn(": hola", c)
+
+    def test_no_tapa_de_mas(self):
+        t = "Producto,Ciudad,Tipo,Total\nRosa mexicano 3 kg,Guadalupe,Proveedor,300\nPastel Victoria,León,Cliente,1\n"; self.assertEqual(self.tx(t, nombre="c.csv")[0].replace("\r", ""), t)
+        t = "Nombre,Precio,Existencia\nCroqueta adulto,300,4\nCollar,20,3\n"; c, r = self.tx(t, nombre="c.csv"); self.assertEqual(c.replace("\r", ""), t); self.assertIn("parece de productos", r["avisos"][0])
+        c, _ = self.copia(self.csv("d.csv", ("Cliente", "Tipo", "Producto", "Personas", "Total"), [("Rosa Leal", "Proveedor", "Rosa pastel", "4", "300"), ("Mostrador", "Cliente", "Té", "2", "9")]))
+        self.assertIn("[CLIENTE 1],Proveedor,Rosa pastel,", c); self.assertIn("Mostrador,Cliente,Té,", c)
+        for f in ("ventas-por-producto", "existencias", "lo-que-te-pidieron", "nota-del-proveedor"):
+            self.assertEqual(self.copia(RAIZ / f"ejemplos/{f}.csv")[1]["tapados"], {}, f)
+
+    def test_elegir_columnas(self):
+        a = self.csv("c.csv", ("Asesor", "Código"), [("Yul Brix", "Zed")])
+        self.assertIn("Yul Brix,[CLIENTE 1]", self.copia(a, "--dejar-columna", "Asesor", "--tapar-columna", "Código")[0])
+        self.assertIn("Yul Brix,[CLIENTE 1]", self.copia(a, "--dejar-columna", "A", "--tapar-columna", "B")[0])
+        c, r = self.tx("Yul Brix\nZed Uno\nFonda El Sol\n", nombre="s.csv"); self.assertTrue(any("No reconocí" in x for x in r["avisos"]))
+        self.assertEqual(self.tx("Yul Brix\nZed Uno\nFonda El Sol\n", "--tapar-columna", "A", nombre="s.csv")[0].split(), ["[CLIENTE", "1]", "[CLIENTE", "2]", "[CLIENTE", "3]"])
+
+    def test_tablas_dentro_de_un_texto_o_un_word(self):
+        for sep in ("\t", " | ", ";", ", "):
+            with self.subTest(sep):
+                c, _ = self.tx("Hola\n" + "\n".join(sep.join(f) for f in (("Cliente", "Total"), ("Yul Brix", "300"), ("Zed", "20"))) + "\nZed ya pagó")
+                self.assertNotRegex(c, "Yul|Zed"); self.assertIn("Cliente", c); self.assertIn("300", c); self.assertIn("] ya pagó", c)
+        c, _ = self.tx("| Cliente | Total |\n|---|---|\n| Yul Brix | 300 |\n", nombre="n.md"); self.assertIn("|---|---|", c); self.assertNotIn("Yul", c)
+        t = "Hola Ana, te mando la lista, el total, la fecha\nSon 3, 4, 5\n"; self.assertEqual(self.tx(t)[0], t)
+        from docx import Document
+        d = Document(); d.add_paragraph("Zed debe\t30"); x = d.add_table(2, 2)
+        for i, v in enumerate(("Cliente", "Total", "Zed", "300")):
+            x.cell(i // 2, i % 2).text = v
+        d.add_paragraph("ok"); d.add_paragraph("Vino Pepe"); d.save(self.d / "w.docx")
+        c, r = self.copia(self.d / "w.docx"); self.assertEqual(c.split("\n")[:4], ["[CLIENTE 1] debe\t30", "Cliente | Total", "[CLIENTE 1] | 300", "ok"])
+        self.assertEqual(r["por_revisar"][0]["donde"], ["renglón 5"])
+
+    def test_no_dice_los_datos(self):
+        _, r = self.tx("Vino Pepe por la calle Pino. Marcó 555 0101 ayer"); self.assertEqual(len(r["por_revisar"]), 3); self.assertNotRegex(json.dumps(r, ensure_ascii=False), "Pepe|Pino|0101")
 
 
 class Revisa(Base):

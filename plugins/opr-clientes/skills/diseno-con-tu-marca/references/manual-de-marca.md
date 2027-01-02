@@ -11,4 +11,6 @@ Corto y usable. Una persona del negocio, o su impresor, debe poder seguirlo sin 
 
 Que no salga la rejilla de siempre: la portada y las páginas usan la forma o el material de su logo, las aplicaciones se ven grandes y cada sección cambia de fondo o de acomodo. Revisa como imagen cada pieza de adentro, no solo el logo.
 
+Antes de entregar revisa: una muestra de color igual al fondo lleva borde fino; las muestras van todas en una fila o en filas completas, sin una sola colgada; y cada renglón es una frase completa (escribe "$450, precio en letra gruesa", no un signo suelto).
+
 Entrégalo como página HTML o PDF. Lo que falte se marca en la respuesta, no se rellena.

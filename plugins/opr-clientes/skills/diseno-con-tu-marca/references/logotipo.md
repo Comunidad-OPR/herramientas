@@ -28,3 +28,4 @@ No hagas el ícono que usaría cualquiera del giro sin cambiarle nada (el foco p
 ## Qué se entrega
 
 SVG, y PNG si tienes con qué sacarlo (si no, dilo), con fondo transparente: principal, reducido, en negro, en blanco. Y una hoja con espacio libre alrededor, tamaño mínimo y usos que no van. En el tamaño mínimo, las mayúsculas más chicas del logo todavía miden 1.8 mm de alto impresas o 9 px en pantalla. Calcula: alto mínimo del logo = ese mínimo × alto del logo ÷ alto de esa mayúscula.
+- La ñ y los acentos se ven como los de la letra: la tilde de la ñ es ondulada, nunca una barra recta. Si una letra del nombre se lee mal a tamaño chico, corrígela antes de entregar.

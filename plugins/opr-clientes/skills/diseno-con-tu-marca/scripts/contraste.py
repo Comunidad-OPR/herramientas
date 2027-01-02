@@ -43,6 +43,8 @@ def ajusta(letra, fondo, meta):
 def main(pares):
     salida = []
     for p in pares:
+        if p.count("/") != 1:
+            raise ValueError(f'Faltan dos colores en "{p}". Escríbelos como "#121316/#F0EEEC".')
         letra, fondo = p.split("/")
         a, b = rgb(letra), rgb(fondo)
         r = int(razon(a, b) * 100) / 100

@@ -51,6 +51,25 @@ class Tapa(Base):
             self.assertNotIn(x, t)
         self.assertIn("2 placas de yeso", t)
 
+    def test_identificaciones_con_palabras_en_medio(self):
+        casos = {"INE (CIC) 123456789": "123456789", "INE es 1234567890123": "1234567890123", "INE con folio 1234567890123": "1234567890123",
+                 "INE 1234 5678 90123": "90123", "IDMEX2345678901": "2345678901", "pasaporte mexicano G12345678": "G12345678",
+                 "pasaporte es N12345678": "N12345678", "Pasaporte No. G-12345678": "12345678", "placas SRX 123 A": "SRX 123",
+                 "placas del carro: SRX123A": "SRX123A", "placas son SRX123A": "SRX123A", "Licencia de manejo 123456789": "123456789",
+                 "licencia N1234567": "N1234567"}
+        a = self.d / "p.txt"; a.write_text("\n".join(casos), encoding="utf-8")
+        self.corre(a, "--salida", self.d / "sale"); t = (self.d / "sale/copia-tapada.txt").read_text().split("\n")
+        for linea, (caso, dato) in zip(t, casos.items()):
+            self.assertNotIn(dato, linea, caso)
+
+    def test_cantidades_no_son_identificaciones(self):
+        texto = "placas 1200 piezas\nplacas 120x60\nPlacas 3mm\nplacas A36\nPlacas: 250\nLicencia: ISO-9001\nLicencia: 2026-2027"
+        a = self.d / "c.txt"; a.write_text(texto, encoding="utf-8")
+        self.corre(a, "--salida", self.d / "sale"); self.assertEqual((self.d / "sale/copia-tapada.txt").read_text(), texto)
+        b = self.d / "inv.csv"; b.write_text("Producto,Placas,Precio,Licencia,Credencial\nYeso,12,80,Anual,Sí\nCemento,8,90,Mensual,No\n", encoding="utf-8")
+        self.corre(b, "--salida", self.d / "sale2"); t = (self.d / "sale2/copia-tapada.csv").read_text("utf-8-sig")
+        self.assertEqual(t.replace("\r", ""), b.read_text().replace("\r", ""))
+
     def test_excel_hoja_oculta_y_numeros(self):
         l = Workbook(); h = l.active; h.append(["Ventas de marzo"]); h.append([]); h.append(["Clave", "Cliente", "Celular", "Correo", "Total", "Nota"])
         h.append(["A-100", "Lupita Garza", 8112345678, MAIL, 1250.5, "Hablar con Lupita Garza"]); h.append(["A-101", "lupita garza ", "81-1234-5678", "", 300, None])

@@ -106,6 +106,16 @@ class Tapa(Base):
         t = sale("l.csv", "Unidad,Chofer,Placas\n1,Ana López,12 AB 345\n", "--tapar-columna", "C")
         self.assertNotIn("12 AB 345", t)
 
+    def test_importes_y_placas_con_espacios(self):
+        a = self.d / "g.csv"; a.write_text("Concepto,Importe\nPlacas,12500\nLicencia,15800.50\n", encoding="utf-8")
+        self.corre(a, "--salida", self.d / "sale")
+        self.assertEqual((self.d / "sale/copia-tapada.csv").read_text("utf-8-sig").replace("\r", ""), a.read_text())
+        placas = ["ABC 12 34", "123 ABC", "A12 BCD", "12 AB 34", "123-AB-4", "12-AB-3C"]
+        b = self.d / "p.txt"; b.write_text("\n".join("Placas: " + x for x in placas), encoding="utf-8")
+        self.corre(b, "--salida", self.d / "sale2"); t = (self.d / "sale2/copia-tapada.txt").read_text()
+        for x in placas:
+            self.assertNotIn(x, t)
+
     def test_excel_hoja_oculta_y_numeros(self):
         l = Workbook(); h = l.active; h.append(["Ventas de marzo"]); h.append([]); h.append(["Clave", "Cliente", "Celular", "Correo", "Total", "Nota"])
         h.append(["A-100", "Lupita Garza", 8112345678, MAIL, 1250.5, "Hablar con Lupita Garza"]); h.append(["A-101", "lupita garza ", "81-1234-5678", "", 300, None])

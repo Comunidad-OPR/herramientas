@@ -70,6 +70,17 @@ class Tapa(Base):
         self.corre(b, "--salida", self.d / "sale2"); t = (self.d / "sale2/copia-tapada.csv").read_text("utf-8-sig")
         self.assertEqual(t.replace("\r", ""), b.read_text().replace("\r", ""))
 
+    def test_columnas_de_identificacion_con_texto_alrededor(self):
+        datos = ["1234567890123 vigente", "G 12345678", "12-AB-34", "ABC123456D", "123456789", "1234567890123"]
+        a = self.d / "d.csv"; a.write_text("INE,Pasaporte,Placas,Licencia de conducir,Núm. de licencia,Identificación\n" + ",".join(datos) + "\n", encoding="utf-8")
+        self.corre(a, "--salida", self.d / "sale"); t = (self.d / "sale/copia-tapada.csv").read_text("utf-8-sig")
+        for x in datos:
+            self.assertNotIn(x, t)
+        b = self.d / "m.txt"; b.write_text("IDMEX2345678901<<1234567890123\nplacas: NL 12 345\nPlacas: 12-AB-34\nlicencia federal: LFD0012345", encoding="utf-8")
+        self.corre(b, "--salida", self.d / "sale2"); t = (self.d / "sale2/copia-tapada.txt").read_text()
+        for x in ("1234567890123", "NL 12 345", "12-AB-34", "LFD0012345"):
+            self.assertNotIn(x, t)
+
     def test_excel_hoja_oculta_y_numeros(self):
         l = Workbook(); h = l.active; h.append(["Ventas de marzo"]); h.append([]); h.append(["Clave", "Cliente", "Celular", "Correo", "Total", "Nota"])
         h.append(["A-100", "Lupita Garza", 8112345678, MAIL, 1250.5, "Hablar con Lupita Garza"]); h.append(["A-101", "lupita garza ", "81-1234-5678", "", 300, None])

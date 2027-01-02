@@ -1,7 +1,7 @@
 """Los programas de cuentas, con datos inventados de los que ya se sabe la respuesta."""
 import unittest
 from datetime import date, timedelta
-from openpyxl import load_workbook
+from openpyxl import Workbook, load_workbook
 from base import Base
 D = lambda i, ini=date(2026, 9, 1): ini + timedelta(days=i)
 
@@ -30,6 +30,101 @@ class Pide(Base):
         self.assertEqual(p["estado"], "pide ya"); self.assertEqual(p["cuanto_pedir"] % 12, 0)
         self.assertAlmostEqual(p["cuanto_pedir"], 26 + 26 / 7 * 30 - 20, delta=12)
         self.assertEqual(p["se_acaba_antes_de_que_llegue"], p["te_alcanza_para_dias"] < 7)
+
+    def test_lo_perecedero_no_se_pide_para_mas_dias_de_los_que_dura(self):
+        v = self.csv("v.csv", ("Fecha", "Producto", "Cantidad"), [(D(i).strftime("%d/%m/%Y"), n, 10) for i in range(112) for n in ("Rosa", "Liston")])
+        e = self.csv("e.csv", ("Producto", "Existencia", "Días de entrega", "Vida útil"), [("Rosa", 20, 3, 7), ("Liston", 20, 3, "")])
+        p = {x["producto"]: x for x in self.corre("revisar", v, e)["productos"]}
+        self.assertEqual((p["Rosa"]["cubre_dias"], p["Rosa"]["cuanto_pedir"]), (7, 70))
+        self.assertEqual((p["Liston"]["cubre_dias"], p["Liston"]["cuanto_pedir"]), (30, 30 + 300 - 20))
+
+    def test_dice_para_cuantos_dias_calculo(self):
+        v = self.csv("v.csv", ("Fecha", "Producto", "Cantidad"), self.ventas())
+        e = self.csv("e.csv", ("Producto", "Existencia", "Días de entrega"), [("Café 1 kg", 20, 7)])
+        self.assertTrue(self.corre("revisar", v, e)["avisos"][0].startswith("Calculado para 30 días"))
+        self.assertTrue(self.corre("revisar", v, e, "--cubrir", 7)["avisos"][0].startswith("Calculado para 7 días"))
+
+    def test_vida_util_que_no_se_entiende_no_cambia_el_pedido_y_se_avisa(self):
+        v = self.csv("v.csv", ("Fecha", "Producto", "Cantidad"), self.ventas())
+        base = None
+        for valor in ("", "2027-01-15", "6 meses", "5 a 7", "0.5"):
+            e = self.csv("e.csv", ("Producto", "Existencia", "Días de entrega", "Vida útil"), [("Café 1 kg", 20, 7, valor)])
+            r = self.corre("revisar", v, e)
+            base = base or r["productos"][0]["cuanto_pedir"]
+            self.assertEqual(r["productos"][0]["cuanto_pedir"], base, valor)
+            self.assertEqual(any("no entendí cuánto dura" in a for a in r["avisos"]), bool(valor), valor)
+        for enc in ("Vida útil (meses)", "Fecha fin de vida útil", "Días de vida del cliente"):
+            e = self.csv("e.csv", ("Producto", "Existencia", "Días de entrega", enc), [("Café 1 kg", 20, 7, 2)])
+            self.assertEqual(self.corre("revisar", v, e)["productos"][0]["cuanto_pedir"], base, enc)
+
+    def test_si_la_caja_obliga_a_pedir_de_mas_se_avisa(self):
+        v = self.csv("v.csv", ("Fecha", "Producto", "Cantidad"), self.ventas())
+        e = self.csv("e.csv", ("Producto", "Existencia", "Días de entrega", "Vida útil", "Compra mínima"), [("Café 1 kg", 0, 2, "5 días", 500)])
+        r = self.corre("revisar", v, e)
+        self.assertEqual(r["productos"][0]["cuanto_pedir"], 500)
+        self.assertTrue(any("Puede sobrarte" in a for a in r["avisos"]))
+
+    def test_vida_util_en_casos_raros(self):
+        v = self.csv("v.csv", ("Fecha", "Producto", "Cantidad"), [(D(i).strftime("%d/%m/%Y"), "Rosa", 10) for i in range(112)])
+        def pide(enc, fila, col="producto"):
+            return self.corre("revisar", v, self.csv("e.csv", enc, [fila]))
+        base = ("Producto", "Existencia", "Días de entrega", "Vida útil")
+        for valor in ("1,095", "1.095"):
+            r = pide(base, ("Rosa", 20, 3, valor))
+            self.assertEqual(r["productos"][0]["cuanto_pedir"], 310); self.assertTrue(any("no entendí" in x for x in r["avisos"]))
+        for nombre, dura in (("Nombre del producto", "Vida útil"), ("Producto / flor", "Cuánto dura (días)"), ("Producto", "Caducidad (días)")):
+            r = pide((nombre, "Existencia", "Días de entrega", dura), ("Rosa", 20, 3, 7))
+            self.assertEqual(r["productos"][0]["cuanto_pedir"], 70, nombre + dura)
+        # entrega más lenta que la vida: lo que se va a echar a perder no cuenta
+        for tengo in (100, 120):
+            p = pide(base, ("Rosa", tengo, 7, 5))["productos"][0]
+            self.assertEqual((p["estado"], p["cuanto_pedir"]), ("pide ya", 50), tengo)
+
+    def test_vida_util_con_pedido_en_camino_y_varias_hojas(self):
+        v = self.csv("v.csv", ("Fecha", "Producto", "Cantidad"), [(D(i).strftime("%d/%m/%Y"), "Rosa", 10) for i in range(112)])
+        enc = ["Producto", "Existencia", "Días de entrega", "Vida útil", "En camino"]
+        for tengo, entrega, vida, camino, pide in ((0, 7, 5, 100, 0), (0, 7, 5, 30, 20), (20, 3, 7, 300, 0), (0, 3, 7, 50, 20)):
+            r = self.corre("revisar", v, self.csv("e.csv", enc, [("Rosa", tengo, entrega, vida, camino)]))
+            self.assertEqual(r["productos"][0]["cuanto_pedir"], pide, (tengo, entrega, vida, camino))
+            self.assertFalse(any("tienes más" in x for x in r["avisos"]))
+        l = Workbook(); l.active.title = "Resumen"; l.active.append(["Producto", "Existencia"]); l.active.append(["Rosa", 20])
+        h = l.create_sheet("Inventario"); h.append(enc[:4]); h.append(["Rosa", 20, 3, 7]); l.save(self.d / "e.xlsx")
+        self.assertEqual(self.corre("revisar", v, self.d / "e.xlsx")["productos"][0]["cuanto_pedir"], 70)
+
+    def test_el_aviso_de_no_pedir_solo_habla_de_camino_si_viene_algo(self):
+        v = self.csv("v.csv", ("Fecha", "Producto", "Cantidad"), [(D(i).strftime("%d/%m/%Y"), "Rosa", 1) for i in range(0, 112, 2)])
+        enc = ("Producto", "Existencia", "Días de entrega", "Vida útil", "En camino")
+        def corre(vida, camino):
+            return self.corre("revisar", v, self.csv("e.csv", enc, [("Rosa", 40, 1, vida, camino)]))
+        r = corre(7, 5)
+        self.assertTrue(any("en camino (5)" in x and "No pidas más" in x for x in r["avisos"]))
+        self.assertEqual(r["productos"][0]["cuanto_pedir"], 0)
+        r = corre(1, 0)  # sin nada en camino, ningún aviso lo inventa
+        self.assertFalse(any("en camino" in x for x in r["avisos"]))
+
+    def test_si_lo_que_viene_ya_cubre_la_vida_util_no_se_mueve_la_fecha(self):
+        v = self.csv("v.csv", ("Fecha", "Producto", "Cantidad"), [(D(i).strftime("%d/%m/%Y"), "Rosa", 10) for i in range(112)])
+        enc = ["Producto", "Existencia", "Días de entrega", "En camino", "Vida útil"]
+        for camino, dias in ((70, 4), (100, 7)):
+            sin = self.corre("revisar", v, self.csv("e.csv", enc[:4], [("Rosa", 0, 3, camino)]))["productos"][0]
+            r = self.corre("revisar", v, self.csv("e.csv", enc, [("Rosa", 0, 3, camino, 7)]))
+            p = r["productos"][0]
+            self.assertEqual((p["cuanto_pedir"], p["cuesta_el_pedido"]), (0, None), camino)
+            self.assertEqual(p["te_toca_pedir_el"], str(D(111) + timedelta(days=dias)), camino)
+            self.assertEqual((p["te_toca_pedir_el"], p["estado"]), (sin["te_toca_pedir_el"], "pide esta semana"), camino)
+            aviso = next(x for x in r["avisos"] if "No pidas más" in x)
+            self.assertIn((D(111) + timedelta(days=dias)).strftime("%d/%m/%Y"), aviso)
+
+    def test_un_solo_dia_se_escribe_en_singular(self):
+        v = self.csv("v.csv", ("Fecha", "Producto", "Cantidad"), [(D(i).strftime("%d/%m/%Y"), "Rosa", 10) for i in range(112)])
+        enc = ("Producto", "Existencia", "Días de entrega", "Vida útil", "Compra mínima", "En camino")
+        avisos = []
+        for tengo, minimo, camino in ((100, "", 0), (0, 500, 0), (0, "", 10)):
+            avisos += self.corre("revisar", v, self.csv("e.csv", enc, [("Rosa", tengo, 3, 1, minimo, camino)]))["avisos"]
+        self.assertEqual(sum("el 1 día que dura" in x for x in avisos), 3, avisos)
+        self.assertFalse(any("1 días" in x for x in avisos), avisos)
+        e = self.csv("e.csv", enc[:3], [("Rosa", 0, 3)])
+        self.assertTrue(self.corre("revisar", v, e, "--cubrir", 1)["avisos"][0].startswith("Calculado para 1 día;"))
 
     def test_en_camino_y_faltantes(self):
         v = self.csv("v.csv", ("Fecha", "Producto", "Cantidad"), self.ventas() + [("20/12/2026", "Azúcar", 5), ("x", "Té", 1)])

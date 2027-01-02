@@ -9,25 +9,53 @@ Corto y usable. Una persona del negocio, o su impresor, debe poder seguirlo sin 
 5. **Fotos:** qué se fotografía, con qué luz y encuadre, y de dónde salen.
 6. **Aplicaciones:** volante, publicación, tarjeta, lona, uniforme o empaque. Solo las que el negocio usa. Si no sabes cuáles, propón tres según a quién le vende (a empresas: tarjeta, uniforme y etiqueta de entrega) y dilo.
 
-Para que esté completo, además:
+## Ármalo con la plantilla
 
-- **Concepto y construcción:** una frase con la idea y un dibujo del logo con sus medidas y su espacio libre acotado.
-- **Usos que no van, dibujados,** no solo escritos: cuatro ejemplos tachados.
-- **Proporción de color** (cuánto de cada uno) y **escala de letra** (título, subtítulo, texto, precio, con tamaños).
-- **Letra que el negocio pueda usar:** si el nombre va dibujado, da para los titulares una letra instalable de licencia abierta (OFL) que se le parezca, con su nombre y de dónde se baja.
-- **Recurso gráfico** sacado del logo (la manta, el cordón) con cuándo sí y cuándo no.
-- **Foto guía:** sin foto suya, un dibujo del encuadre y la luz.
-- **Perfil y estado de WhatsApp** si vende por ahí.
-- **Lista de archivos** entregados y para qué es cada uno.
+No escribas el HTML del manual a mano. Dibuja los SVG (logos, patrón, fotos guía y aplicaciones), llena `marca.json` y corre:
 
-La letra que anuncias es la que se ve: en HTML cárgala desde Google Fonts (`<link>`) o inclúyela en el archivo, y mira la imagen para confirmar que no salió una del sistema. Si no se puede, dilo al entregar. La muestra del recurso gráfico lleva su trama (nunca una barra vacía) y los ejemplos de publicación dicen la frase completa.
+```bash
+python3 scripts/manual.py marca.json --salida manual.html
+python3 scripts/revisa_pagina.py manual.html --foto manual.png
+python3 scripts/revisa_pagina.py volante.html --solo --ancho 1080 --alto 1350 --foto volante.png
+```
 
-El orden y la portada cambian según el negocio: uno que vive de su lona abre con la lona; uno de regalos, con la etiqueta. Dos negocios no deben salir con el mismo índice y la misma rejilla.
+Con una falla no se entrega: corrige y vuelve a correrlo. Luego mira la imagen; el programa no juzga si se ve bien. Si no hay navegador, dilo.
 
-Cada tarjeta, etiqueta o lona se dibuja con su borde, para que el logo no flote.
+`marca.json` (rutas relativas a su carpeta):
 
-Que no salga la rejilla de siempre: la portada y las páginas usan la forma o el material de su logo, las aplicaciones se ven grandes y cada sección cambia de fondo o de acomodo. Revisa como imagen cada pieza de adentro, no solo el logo.
+```json
+{"negocio": "", "lema": "", "concepto": "una frase con la idea", "quienes": "",
+ "apertura": "lona | simbolo | pieza", "apertura_archivo": "solo si es pieza: etiqueta.svg",
+ "orden": ["concepto","voz","logo","construccion","usos","color","letra","patron","fotos","aplicaciones","archivos"],
+ "ritmo": ["fondo","tinta","fondo","principal"],
+ "colores": [{"papel": "fondo", "nombre": "", "hex": "#AABBCC", "uso": "", "parte": 60},
+             {"papel": "tinta"}, {"papel": "principal"}],
+ "se_lee": ["tinta sobre fondo, 12.9 a 1"],
+ "letra": {"titulo": {"familia": "la que le toque al negocio", "peso": 800}, "texto": {"familia": "", "peso": 400}},
+ "escala": [{"uso": "Título", "letra": "titulo", "tam": 64, "ejemplo": ""}],
+ "logos": {"principal": "logo.svg", "horizontal": "", "reducido": "", "negro": "", "blanco": "", "simbolo": ""},
+ "espacio_libre": "", "tamano_min": "",
+ "voz": {"si": ["", "", ""], "no": ["", "", ""], "nota": "Propuesta: ajústala a como hablas."},
+ "patron": {"nombre": "", "archivo": "patron.svg", "ancho": 240, "uso": "cuándo sí y cuándo no"},
+ "fotos": [{"titulo": "", "como": "luz y encuadre", "dibujo": "foto1.svg"}],
+ "aplicaciones": [{"nombre": "", "archivo": "lona.svg", "ancho": 2, "nota": "medida y material"}],
+ "archivos": [["logo.svg", "para qué es"]]}
+```
 
-Antes de entregar revisa: una muestra de color igual al fondo lleva borde fino; las muestras van todas en una fila o en filas completas, sin una sola colgada; y cada renglón es una frase completa (escribe "$450, precio en letra gruesa", no un signo suelto).
+- Todos los colores llevan `nombre`, `hex`, `uso` y `parte`. Puede haber más de tres (`"papel": "apoyo"`).
+- Letra: `Archivo` viene incluida (OFL, anchos de 62 a 125). Otra familia OFL: pon su nombre de Google Fonts, o `"archivo"` con la fuente que la persona te dé y su licencia.
+- Los SVG llevan `viewBox`; el logo va en trazos y los textos de las aplicaciones usan las familias de la marca.
+- La plantilla asegura que no falte nada. Que no se parezca a otro manual es tu trabajo: `apertura`, `orden`, `ritmo`, colores, letra, patrón y aplicaciones salen del negocio.
+- Escoge la letra por el negocio, no por comodidad: `Archivo` es solo el respaldo sin internet.
 
-Entrégalo como página HTML o PDF. Lo que falte se marca en la respuesta, no se rellena.
+## Antes de entregar, una por una
+
+- Cada color tiene un nombre de su negocio (nunca "Primario"), y la regla de uso se cumple en todas las piezas: un color "solo para avisos" no adorna portada ni uniforme.
+- Volante y aplicaciones usan solo la paleta del manual, y el contacto se dice una vez.
+- El reducido es el símbolo solo (no el logo sin la bajada), con aire alrededor: nada a menos de 12 % del borde.
+- Las partes de la figura se tocan como en la vida real.
+- Los mínimos cuadran entre sí: ninguna versión horizontal se usa más chica que el reducido, y si el cliente es mayor, más grande.
+- Tarjeta con renglón para el teléfono ("número por confirmar") y frases completas.
+- Nada cortado a la mitad: ni dibujos, ni listones, ni filas del patrón.
+- Acentos y letras de un renglón no tocan el de arriba; cada dato va en su renglón y a 60 px o más del borde en una pieza de 1080.
+- Trato: de usted si quien compra es mayor o el negocio no habló de tú; el mismo en todas las piezas.

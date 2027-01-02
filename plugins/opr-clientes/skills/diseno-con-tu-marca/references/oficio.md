@@ -11,7 +11,7 @@ Cada pieza tiene una cosa que se ve primero: el precio, el plato, la fecha, la c
 
 ## Color
 
-- Dos colores suyos y un fondo. Uno manda, el otro aparece poco y siempre para lo mismo, por ejemplo solo en los botones.
+- Dos colores suyos y sus fondos (ver `color.md`). Uno manda, el otro aparece poco y siempre para lo mismo, por ejemplo solo en los botones.
 - Sácalos de algo real: el letrero, el empaque, el material. Si no tiene marca, propón un color de su producto.
 - Los fondos no tienen que ser blanco puro ni negro puro.
 - Revisa cada par con `contraste.py`. El color de la marca muchas veces no sirve para letras chicas, y entonces se usa en una mancha, una línea o un número muy grande.

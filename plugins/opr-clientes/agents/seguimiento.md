@@ -65,6 +65,7 @@ Quita las secciones que queden vacías.
 Reglas:
 
 - Las cifras salen de los archivos o del programa. Di cuáles son aproximadas.
+- Di hasta qué fecha llegan las ventas y pide confirmar que no haya venido después.
 - No copies teléfonos, correos ni direcciones; basta el nombre.
 - Si son más de quince, escribe los quince primeros y enumera los demás.
 - Si alguien no contesta después de dos seguimientos, sugiere parar.

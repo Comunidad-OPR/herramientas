@@ -7,7 +7,7 @@ import sys
 from opr_datos import CANTIDAD, PRODUCTO, Problema, cargar, correr, leer_total, llano
 
 COLS = {"codigo": ["codigo", "clave", "sku", "codigo de barras"], "producto": PRODUCTO, "cantidad": CANTIDAD,
-        "precio": ["precio", "precio unitario", "p unitario", "p u", "unitario", "costo"],
+        "precio": ["precio", "precio unitario", "v unit", "valor unitario", "vr unit", "pu", "precio unit", "p unitario", "p u", "unitario", "costo"],
         "importe": ["importe", "subtotal", "monto"], "unidad": ["unidad", "u m", "medida", "presentacion"]}
 
 
@@ -19,6 +19,8 @@ def leer(ruta, que):
         if not llano(n):
             continue
         d = {k: leer_total(f.get(k)) for k in ("cantidad", "precio", "importe")}
+        if llano(n).startswith(("subtotal", "sub total", "iva", "total", "descuento")) and d["cantidad"] is None and d["precio"] is None:
+            continue
         for k in ("cantidad", "precio"):
             if d[k] is None and (k == "cantidad" or k in f):
                 dudas.append({"donde": que, "producto": n, "no_se_lee": k, "dice": str(f.get(k) or "")})
@@ -48,6 +50,8 @@ def main():
         rec, d3 = leer(a.recibido, "lo que se contó") if a.recibido else ({}, [])
         if not ped or not nota:
             raise Problema("El pedido o la nota no traen productos.")
+        if any(v["precio"] is not None for v in ped.values()) and all(w["precio"] is None for w in nota.values()):
+            d2.append({"donde": "nota", "producto": "todos", "no_se_lee": "precio", "dice": "no comparé precios"})
         pares = {}
         for u in a.unir:
             if "=" not in u:

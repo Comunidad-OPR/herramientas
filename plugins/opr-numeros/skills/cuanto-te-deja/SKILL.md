@@ -37,7 +37,7 @@ python3 scripts/cuentas.py anuncio --gasto 3000 --clientes 12 --deja 100
 
 `scripts/` está dentro de la carpeta de esta skill. Usa el programa aunque la cuenta parezca fácil, porque con esto va a decidir dinero.
 
-Encabezados para el CSV que tú armes: `clientes` lleva cliente, venta, margen o mercancia, entregas, costo por entrega. `mezcla` lleva producto, te deja, minutos, te piden. `proveedores` lleva proveedor, precio, flete, compra minima, dias. Si el programa no puede leer el archivo, explica en una frase qué falta y cómo arreglarlo. No inventes un resultado.
+Encabezados para el CSV que tú armes: `clientes` lleva cliente, venta, margen o mercancia, entregas, costo por entrega. `mezcla` lleva producto, te deja, minutos, te piden. `proveedores` lleva producto, proveedor, precio, flete, compra minima, dias. Si la lista de proveedores trae varios productos, compara uno a la vez con `--producto NOMBRE`. Si el programa no puede leer el archivo, explica en una frase qué falta y cómo arreglarlo. No inventes un resultado.
 
 ## Cómo contestar
 

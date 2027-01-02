@@ -15,7 +15,7 @@ La escribió una persona, pero tu respuesta la leen quienes todavía no deciden.
 - Luego qué cambió, concreto. Si la persona no te lo dijo, no lo inventes: deja `[confirma: ¿qué cambiaste?]` o invita a seguir en privado.
 - Firma con nombre y puesto, y un contacto para seguir en privado.
 
-> Rodrigo, tienes razón, tu cita era a las cinco, esperaste cuarenta minutos y debimos avisarte. Desde hoy, si vamos atrasados, te mandamos mensaje antes de que salgas de tu casa. Si quieres platicarlo, escríbeme. Ana, la dueña.
+> Rodrigo, tienes razón, te hicimos esperar y debimos avisarte. Desde hoy, si vamos atrasados, te mandamos mensaje antes de que salgas de tu casa. Si quieres platicarlo, escríbeme. Ana, la dueña.
 
 ## Lo que no va
 

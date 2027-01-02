@@ -1,6 +1,6 @@
 ---
 name: diseno-con-tu-marca
-description: Diseña páginas, menús, volantes, publicaciones, presentaciones y cotizaciones que se vean del negocio y no hechas por cualquier IA. Primero propone tres caminos distintos y arma uno con los colores, fotos y palabras de la persona, y revisa que las letras se lean. Úsala siempre que alguien pida diseñar o rediseñar algo para su negocio, diga que lo que hace la IA se ve genérico o igual a todos, pida una página, un menú, un anuncio o un post con su marca, o mande su logo y sus colores, aunque no nombre la skill.
+description: Diseña logotipos, manuales de marca, páginas, menús, volantes, publicaciones, presentaciones y cotizaciones que se vean del negocio y no hechas por cualquier IA. Primero propone tres caminos distintos y arma uno con los colores, fotos y palabras de la persona, y revisa que las letras se lean. Úsala siempre que alguien pida diseñar o rediseñar algo para su negocio, diga que lo que hace la IA se ve genérico o igual a todos, pida una página, un menú, un anuncio o un post con su marca, o mande su logo y sus colores, aunque no nombre la skill.
 license: MIT
 ---
 
@@ -18,6 +18,17 @@ Mira lo que ya te dio: logo, fotos, página actual, menú, publicaciones. De ah�
 - Los datos exactos: precios, horario, dirección, teléfono.
 - Una foto suya del producto, el lugar o el equipo, aunque sea de celular.
 
+Si pide logotipo, manual de marca o una marca desde cero, pregunta además, en ese mismo mensaje:
+
+- ¿Quién le compra y por qué regresa con él y no con el de junto?
+- ¿Qué objeto, material o costumbre de su negocio reconocería un cliente?
+- ¿Qué tres palabras quiere que digan de él, y cuál no?
+- ¿Qué marca de otro giro le gusta y cuál no quiere parecer?
+
+Pregunta también dónde se va a ver más y qué piezas usa de verdad (bolsa, lona, uniforme, tarjeta, publicaciones).
+
+Cada decisión de diseño se apoya en una de esas respuestas, y al entregar dices en cuál. En logotipo o marca nueva, si faltan respuestas, manda las preguntas y los tres caminos en el mismo mensaje y espera. Si pidió que no le preguntes, no mandes preguntas: arma el recomendado y al final pide solo lo que impide usar la pieza, como el teléfono o una foto. Si no puedes esperar, entrega el recomendado como primera versión y di qué cambiaría con cada respuesta.
+
 Si tiene la ficha de su negocio, como `mi-negocio.md`, úsala. No inventes precios, años de experiencia, premios, clientes ni opiniones. Mientras lo trabajan, lo que falte va marcado como `[falta: horario]`; en la pieza final no pongas corchetes, deja ese dato fuera y dilo en tu respuesta.
 
 ## 2. Propón tres caminos antes de diseñar
@@ -30,7 +41,9 @@ Tres caminos **de verdad distintos** entre sí, no el mismo con otros colores. C
 
 Recomienda uno y di por qué. Si la persona pidió que no le preguntes o hay prisa, arma el recomendado y, al entregarlo, di en una línea cuál escogiste y cuáles eran los otros dos.
 
-Lee `references/oficio.md` antes de armar la pieza. Trae cómo escoger letra, color y acomodo, y las señales de que algo quedó genérico.
+Lee `references/oficio.md` antes de armar la pieza y `references/color.md` antes de escoger colores. Trae cómo escoger letra, color y acomodo, y las señales de que algo quedó genérico.
+
+Si lo que pide es un **logotipo**, lee `references/logotipo.md`. Si pide **manual de marca** o brand book, lee `references/manual-de-marca.md`.
 
 ## 3. Arma la pieza
 

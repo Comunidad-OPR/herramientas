@@ -7,7 +7,7 @@ import argparse
 import math
 import sys
 
-from opr_datos import PRODUCTO, Problema, cargar, correr, leer_total, numero
+from opr_datos import llano, PRODUCTO, Problema, cargar, correr, leer_total, numero
 
 
 def r2(n):
@@ -44,7 +44,7 @@ def clientes(a):
         "mercancia": ["mercancia", "costo", "costo de mercancia", "te cuesta"],
         "margen": ["margen", "por ciento de ganancia", "ganancia"],
         "entregas": ["entregas", "vueltas", "viajes"],
-        "por_entrega": ["costo por entrega", "cuesta la entrega", "por entrega", "cada entrega"],
+        "por_entrega": ["costo por entrega", "costo de entrega", "costo de envio", "costo de cada entrega", "flete por entrega", "cuesta la entrega", "por entrega", "cada entrega"],
         "otros": ["otros gastos", "otros", "comision"]}, ["cliente", "venta"])
     salida, falta = [], []
     for f in filas:
@@ -81,6 +81,8 @@ def mezcla(a):
     ps = []
     for f in filas:
         deja, pr, co = (leer_total(f.get(k)) for k in ("deja", "precio", "costo"))
+        if "%" in str(f.get("deja") or "") or (deja is not None and 0 < deja < 1 and pr is None):
+            raise Problema(f"{f['producto']}: el margen viene en porcentaje. Dime cuántos pesos te deja cada uno, o agrega precio y costo.")
         deja = pr - co if deja is None and None not in (pr, co) else deja
         m = leer_total(f["minutos"])
         if deja is None or not m or m < 0:
@@ -108,10 +110,19 @@ def mezcla(a):
 
 def proveedores(a):
     filas, _ = cargar(a.archivo, {
+        "producto": ["producto", "articulo"],
         "proveedor": ["proveedor", "nombre", "empresa"], "precio": ["precio", "precio por pieza", "cada una", "costo"],
         "flete": ["flete", "envio"], "minimo": ["compra minima", "minimo", "minima"],
         "gratis": ["flete gratis desde", "envio gratis desde"], "dias": ["dias de entrega", "entrega", "dias"],
         "otros": ["otros", "otros cobros", "maniobras"]}, ["proveedor", "precio"])
+    if a.producto:
+        iguales = [f for f in filas if llano(f.get("producto")) == llano(a.producto)]
+        filas = iguales or [f for f in filas if llano(a.producto) in llano(f.get("producto"))]
+        if not filas:
+            raise Problema(f"No encontré '{a.producto}' en la lista de proveedores.")
+    distintos = sorted({str(f.get("producto")).strip() for f in filas if llano(f.get("producto"))})
+    if len({llano(d) for d in distintos}) > 1:
+        raise Problema("La lista trae varios productos (" + ", ".join(distintos[:8]) + "). Dime cuál comparo.")
     ps, dudas = [], []
     for f in filas:
         n = str(f["proveedor"]).strip()
@@ -165,6 +176,7 @@ def main():
     v = s.add_parser("proveedores")
     v.add_argument("archivo")
     v.add_argument("--necesitas", type=float, required=True)
+    v.add_argument("--producto", help="cuál comparar, si la lista trae varios")
     n = s.add_parser("anuncio")
     n.add_argument("--gasto", type=float, required=True)
     n.add_argument("--clientes", type=float, required=True, help="los que sí pagaron")

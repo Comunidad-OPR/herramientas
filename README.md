@@ -118,3 +118,5 @@ Tienen licencia [MIT](LICENSE): puedes usarlas en tu negocio, cambiarlas y compa
 ---
 
 <p align="center">Hecho por <a href="https://oprsolutions.mx">OPR Solutions</a> para su comunidad · <a href="https://instagram.com/soyoswaldoopr">@soyoswaldoopr</a><br>Tecnología clara para crecer.</p>
+
+<sub>Proyecto independiente de OPR Solutions. No está afiliado a Anthropic ni a OpenAI, ni respaldado por ellos.</sub>

@@ -36,6 +36,16 @@ Cada pieza tiene una cosa que se ve primero: el precio, el plato, la fecha, la c
 - Di qué es, para quién y dónde. "Funcional y pilates en grupos de 8, en Cumbres" solo puede ser de alguien.
 - Precio o "desde", horario con días y un botón que diga lo que pasa: "Aparta tu lugar".
 
+## Acabado de estudio
+
+Lo que separa una pieza hecha con oficio de una plantilla:
+
+- **Retícula.** Un margen igual en las cuatro orillas y pocas líneas donde se alinea todo. Nada queda flotando.
+- **Escala sin miedo.** Lo grande mide de cinco a diez veces lo chico. Puede llegar de orilla a orilla o salirse de la pieza, si se sigue leyendo.
+- **Una imagen propia del oficio.** La llanta de la vulcanizadora, la masa de la panadería, la tela del sastre: foto suya o un dibujo grande y bien hecho. Un ícono de catálogo no cuenta.
+- **Aire y bloques.** Junta lo que va junto (precio con lo que cuesta, día con hora) y separa lo demás con espacio o con un bloque de color, no con adornos.
+- **Detalle al final.** Cifras alineadas, signos de apertura, renglones sin una palabra sola y nada tocando las orillas por accidente.
+
 ## Señales de que quedó genérico
 
 Si ves dos o más, regresa al camino que escogieron:

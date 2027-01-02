@@ -81,6 +81,31 @@ class Tapa(Base):
         for x in ("1234567890123", "NL 12 345", "12-AB-34", "LFD0012345"):
             self.assertNotIn(x, t)
 
+    def test_identificaciones_segunda_revision(self):
+        def sale(nombre, texto, *extra):
+            a = self.d / nombre; a.write_text(texto, encoding="utf-8")
+            self.corre(a, "--salida", self.d / ("s_" + nombre.replace(".", "_")), *extra)
+            return (self.d / ("s_" + nombre.replace(".", "_")) / ("copia-tapada." + nombre.split(".")[1])).read_text("utf-8-sig")
+        inv = "Producto,Placas,Cantidad\nTablaroca,12,40\nYeso,350,8\n"
+        self.assertEqual(sale("inv.csv", inv).replace("\r", ""), inv)
+        med = "placas de 120 cms\nplacas 300 pzs\nPlacas: 500 pza\nplacas PVC 1200"
+        self.assertEqual(sale("med.txt", med), med)
+        for i, tabla in enumerate(("Nombre\tINE\tPlacas\nAna López\t1234567890123\tABC-123-D\n",
+                                   "Nombre,Celular,INE\nAna López,8112345678,1234567890123\n",
+                                   "Pasaporte,Placas\nNo. G12345678,No. ABC-123-D\n",
+                                   "Pasaporte,G12345678\nPlacas,ABC-123-D\nINE,1234567890123\n",
+                                   "Producto,Precio\nYeso,80\n\nChofer,Placas,INE\nJuan Pérez,ABC-123-D,1234567890123\n",
+                                   "Licencia federal,Matrícula,Passport\n12345678,AB-12-345,G12345678\n")):
+            t = sale(f"t{i}.{'csv' if ',' in tabla else 'txt'}", tabla)
+            for x in ("1234567890123", "ABC-123-D", "G12345678", "AB-12-345", "8112345678"):
+                self.assertNotIn(x, t, tabla)
+        frases = "Placa de circulación ABC-123-D\nplacas (ABC-123-D)\nplacas son las ABC-123-D\nLicencia tipo B 12345678\nLic. de manejo B1234567\n\"placas\": \"ABC-123-D\""
+        t = sale("f.txt", frases)
+        for x in ("ABC-123-D", "12345678", "B1234567"):
+            self.assertNotIn(x, t)
+        t = sale("l.csv", "Unidad,Chofer,Placas\n1,Ana López,12 AB 345\n", "--tapar-columna", "C")
+        self.assertNotIn("12 AB 345", t)
+
     def test_excel_hoja_oculta_y_numeros(self):
         l = Workbook(); h = l.active; h.append(["Ventas de marzo"]); h.append([]); h.append(["Clave", "Cliente", "Celular", "Correo", "Total", "Nota"])
         h.append(["A-100", "Lupita Garza", 8112345678, MAIL, 1250.5, "Hablar con Lupita Garza"]); h.append(["A-101", "lupita garza ", "81-1234-5678", "", 300, None])

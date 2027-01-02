@@ -5,7 +5,7 @@
 Cada pieza tiene una cosa que se ve primero: el precio, el plato, la fecha, la cara de quien atiende. Las demás son claramente más chicas. Si todo mide parecido, nadie sabe a dónde mirar.
 
 - **Menú:** que se encuentre rápido, así que mandan los nombres y los precios.
-- **Volante o publicación:** una frase o una foto, y un dato para actuar. Siempre dice cómo contactar; si no dieron el número, escribe "WhatsApp: número por confirmar" en su lugar (es la única marca de faltante que se ve en la pieza). El logo va a por lo menos el doble de su tamaño mínimo y ningún dibujo se encima con las letras.
+- **Volante o publicación:** una frase o una foto, y un dato para actuar. Siempre dice cómo contactar; si no dieron el número, no imprimas un renglón de relleno: deja el canal que sí tengas (dirección o red) y pide el número al entregar. El logo va a por lo menos el doble de su tamaño mínimo y ningún dibujo se encima con las letras.
 - **Página:** qué vendes, dónde y el botón, sin bajar.
 - **Cotización:** qué incluye, cuánto y hasta cuándo vale.
 
@@ -27,7 +27,7 @@ Cada pieza tiene una cosa que se ve primero: el precio, el plato, la fecha, la c
 ## Fotos
 
 - Una foto suya con luz de ventana vale más que una perfecta de alguien que no es de ahí.
-- No les pongas encima un color que las apague. Si van letras, busca la parte lisa de la foto.
+- No les pongas encima un color que las apague. Si van letras, busca la parte oscura o tranquila de la foto, o hazle un degradado largo solo de ese lado.
 - No generes con IA una foto de su producto como si fuera la real, porque el cliente espera recibir eso. Para fondos o adornos, avisa que es generada.
 - Si no hay foto, usa letra grande, su material o una ilustración simple. No dejes un hueco gris en la versión final.
 
@@ -45,6 +45,21 @@ Lo que separa una pieza hecha con oficio de una plantilla:
 - **Una imagen propia del oficio.** La llanta de la vulcanizadora, la masa de la panadería, la tela del sastre: foto suya o un dibujo grande y bien hecho. Un ícono de catálogo no cuenta.
 - **Aire y bloques.** Junta lo que va junto (precio con lo que cuesta, día con hora) y separa lo demás con espacio o con un bloque de color, no con adornos.
 - **Detalle al final.** Cifras alineadas, signos de apertura, renglones sin una palabra sola y nada tocando las orillas por accidente.
+
+## Nivel campaña: volantes, anuncios y portadas
+
+Cuando la pieza vende, se arma como una campaña y no como un documento con foto pegada.
+
+1. **Dirección en una frase** antes de acomodar nada: concepto, paleta, luz y letra. El color de acento se saca de algo que ya está en la foto (una lámina naranja, una cortina, un chaleco) o de la marca.
+2. **La foto manda.** Primero las suyas. Si no sirven, propón fotos de banco con licencia libre: revisa al menos 20, enseña 3 con su liga y deja que la persona escoja antes de bajarlas. Gente con presencia y mirada, luz con dirección, ambiente con profundidad. Fuera poses de catálogo, sonrisas forzadas y fondos blancos.
+3. **A toda la pieza.** La foto llega de orilla a orilla. Nada de recortar a la persona y pegarla sobre un color liso: el borde se nota y parece falso. Las letras van donde la foto es oscura o sobre un degradado largo y suave del color de fondo.
+4. **Un titular enorme**, de dos renglones y pocas palabras, con la segunda parte en el color de acento. Mide entre 100 y 170 en una pieza de 1080 de ancho.
+5. **Lo que ofrece en tres**, cada uno con un ícono de línea del mismo grosor y un renglón que diga el beneficio.
+6. **Franja de acción** abajo, del color de acento, recta o en diagonal, con el contacto grande.
+7. **Acabado.** Grano muy suave, contraste y color de la foto ajustados a la paleta, sin reflejos raros en la piel, sin logotipos ajenos en cascos o aparatos y sin el logo propio metido en una caja que parezca parche.
+8. **Dos composiciones distintas** de la misma dirección (por ejemplo: titular arriba y lista al lado, o titular abajo y tres columnas). Míralas a tamaño completo junto a sus referencias. Si se ven de plantilla o de IA, se repiten.
+
+Lo que no sirve: fondo blanco o de un solo color liso detrás de todo, foto chiquita en un recuadro inclinado, formas de adorno que no dicen nada y un punto o una letra que se pierda sobre la foto.
 
 ## Señales de que quedó genérico
 

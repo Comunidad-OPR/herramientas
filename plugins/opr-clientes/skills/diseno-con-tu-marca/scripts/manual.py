@@ -214,6 +214,11 @@ class Manual:
     def portada(self):
         tipo = self.m.get("apertura", "simbolo")
         logos = self.m["logos"]
+        if tipo == "foto":
+            foto = data_uri(self.ruta(self.pide("apertura_archivo")))
+            logo = self.dibujo(logos["blanco"], self.pide("negocio"))
+            return (f'<header class="foto" style="background-image:linear-gradient(90deg,rgba(10,11,13,.92),rgba(10,11,13,.55) 45%,rgba(10,11,13,0) 75%),url({foto})">'
+                    f'<div class="marca">{logo}</div><div><h1>Manual<br>de marca</h1><p class="grande">{e(self.pide("lema"))}</p></div></header>')
         pieza = self.dibujo(self.pide("apertura_archivo") if tipo == "pieza" else
                             logos["blanco" if self.oscuro(self.color("principal")) else "negro"] if tipo == "lona" else
                             logos["simbolo"], self.pide("negocio"))
@@ -257,6 +262,7 @@ h3{{font-size:19px;margin:18px 0 6px}} p{{margin:10px 0;max-width:62ch}} ul{{pad
 header{{display:flex;flex-wrap:wrap;gap:32px;align-items:center;background:var(--principal);color:var(--sobre-principal)}}
 header>div{{flex:1 1 300px;min-width:0}} header:not(.lona) .pieza-portada{{background:var(--fondo);padding:32px}}
 header.lona{{flex-direction:column;align-items:stretch;text-align:center}} header.lona>div{{flex:none}} header.lona p{{margin-inline:auto}} header.lona .pieza-portada svg,header.lona .pieza-portada img{{width:min(100%,640px);height:auto;max-height:none;margin:0 auto;flex:none}}
+header.foto{{flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:clamp(440px,62vw,680px);background-size:cover;background-position:center 20%;color:#fff}} header.foto>div{{flex:none}} header.foto .marca{{width:min(280px,60%)}} header.foto h1{{font-size:clamp(52px,10vw,120px);line-height:.92}}
 svg,img{{max-width:100%;height:auto;display:block}} .pieza-portada svg,.pieza-portada img{{width:100%;max-height:420px}}
 .fila{{display:flex;flex-wrap:wrap;gap:32px}} .fila>div{{flex:1 1 300px}}
 figure{{min-width:0}} figcaption{{font-size:16px;margin-top:8px}}
@@ -268,7 +274,7 @@ figure{{min-width:0}} figcaption{{font-size:16px;margin-top:8px}}
 .libre{{position:relative;padding:56px;border:2px dashed color-mix(in srgb,currentColor 45%,transparent);max-width:640px}}
 .marco{{border:1px dashed color-mix(in srgb,currentColor 45%,transparent)}} .marco>svg,.marco>img{{width:100%;max-height:300px}}
 .x{{position:absolute;font-weight:700;font-size:15px}} .x.arriba{{top:16px;left:50%}} .x.izq{{left:22px;top:50%}}
-.muestras{{display:flex;flex-wrap:wrap;gap:12px}} .muestra{{flex:1 1 150px;display:flex;flex-direction:column;justify-content:flex-end;min-height:180px;padding:16px;font-size:14px;border:1px solid color-mix(in srgb,currentColor 25%,transparent)}}
+.muestras{{display:flex;flex-wrap:wrap;gap:12px}} .muestra{{flex:1 1 150px;display:flex;flex-direction:column;justify-content:flex-end;min-height:320px;padding:16px;font-size:14px;border:1px solid color-mix(in srgb,currentColor 25%,transparent)}}
 .muestra b{{font-size:18px}} .barra{{display:flex;height:36px;border:1px solid color-mix(in srgb,currentColor 35%,transparent)}}
 .escala{{margin-bottom:22px;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent);padding-bottom:12px}} .escala div{{line-height:1.15}}
 .patron{{height:180px;border:1px solid color-mix(in srgb,currentColor 25%,transparent)}}

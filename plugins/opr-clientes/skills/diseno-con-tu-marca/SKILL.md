@@ -49,6 +49,8 @@ Si lo que pide es un **logotipo**, lee `references/logotipo.md`. Si pide **manua
 
 Hazla completa y con textos reales, en el formato que va a usar: página en HTML, imagen o PDF para imprimir, presentación. Si no lo dijo, escoge el que se usa para eso y avisa.
 
+Si es un volante, anuncio, publicación o portada, sigue «Nivel campaña» de `references/oficio.md`: foto a toda la pieza, titular enorme y dos composiciones distintas.
+
 ## 4. Revísala como si no fuera tuya
 
 1. **¿Se lee?** Comprueba cada combinación de letra y fondo:
@@ -59,7 +61,7 @@ python3 scripts/contraste.py "#121316/#F0EEEC" "#C9A55C/#FFFFFF"
 
 `scripts/` está dentro de la carpeta de esta skill. Si dice que no sirve para texto, usa el color que propone o deja ese color solo para adornos. Sobre una foto, revisa la parte más clara y la más oscura que quede detrás de las letras.
 
-2. **Pásale el revisor.** Si la pieza es HTML: `python3 scripts/revisa_pagina.py volante.html --solo --ancho 1080 --alto 1350` (quita `--solo` y las medidas en páginas y manuales). Dice si la letra no cargó o hay textos cortados o encimados. Con una falla no se entrega.
+2. **Pásale el revisor.** Si la pieza es HTML: `python3 scripts/revisa_pagina.py volante.html --solo --ancho 1080 --alto 1350` (quita `--solo` y las medidas en páginas y manuales). Dice si la letra no cargó o hay textos cortados o encimados. Con una falla no se entrega. Las láminas de `libro.py` no pasan por este programa: se miran una por una.
 3. **Mírala.** Si puedes, saca una imagen de cómo quedó, en tamaño de celular y en grande, y búscale textos cortados, encimados o muy chicos. Si no puedes verla, dile que la revise en su celular.
 4. **Tapa el logo.** Si con el logo tapado podría ser de cualquier otro negocio, cambia lo que la hace genérica.
 5. **Lee los datos** contra lo que te dieron. Un precio mal puesto cuesta más que un diseño feo.

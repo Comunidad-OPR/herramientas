@@ -6,7 +6,9 @@ Los ejemplos son inventados. Copia la forma, no las palabras.
 > El corte está en 180 e incluye lavado. ¿Te queda hoy en la tarde o mañana?
 
 **Pide descuento.** Si no hay, dilo amable y sin disculparte, y ofrece algo que sí se pueda: menos cantidad, otra opción, juntar pedidos. No ofrezcas rebaja si la persona no la autorizó.
-> En ese precio no te lo puedo dejar, pero si te llevas tres, el envío va por mi cuenta. [confirma: ¿sí das envío gratis en tres?]
+> En ese precio no te lo puedo dejar. Si quieres, te enseño otra opción más económica.
+
+Antes de mandarla, pregunta al dueño si da envío gratis al llevar varios. Solo si dice que sí se ofrece.
 
 **Dice que está caro.** No es un error, así que no pidas perdón. Di en una frase qué incluye o por qué dura, y da una alternativa más barata si existe.
 
@@ -20,7 +22,7 @@ Los ejemplos son inventados. Copia la forma, no las palabras.
 
 > Todavía no: Tienes razón, te llegó la talla equivocada. Lo reviso y te digo hoy [confirma: ¿a qué hora?] cómo lo resolvemos.
 
-**Está enojado o insulta.** Contesta al problema y no al tono. Si amenaza, no contestes tú: que lo vea la persona dueña.
+**Está enojado o insulta.** Contesta al problema y no al tono. Si amenaza, que lo vea la persona dueña: propón solo un mensaje corto para abrir una llamada.
 
 **Manda un audio o un pedido confuso.** Regrésale el pedido en lista para que confirme, y pregunta solo lo que cambia lo que vas a preparar.
 > Va, te confirmo: 3 de pierna, 2 sin chile, y un agua de litro. ¿Es para la 1? Nada más dime de qué sabor el agua.

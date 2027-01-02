@@ -8,7 +8,7 @@ license: MIT
 
 Hecha por OPR Solutions para su comunidad. Quien la usa suele ser dueño de un negocio y no programa: háblale de tú, en español sencillo, y no le enseñes código ni le cuentes qué programa corriste.
 
-La idea que sostiene todo: la IA contesta general porque le falta información, y a la gente se le hace pesado escribirla. Contestar preguntas es fácil, así que preguntas tú, y al final queda guardada.
+La IA contesta general porque le falta información, y a la gente se le hace pesado escribirla. Contestar preguntas es fácil, así que preguntas tú, y al final queda guardada.
 
 ## 1. Empieza con lo que ya hay
 

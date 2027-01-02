@@ -1,6 +1,6 @@
 ---
 name: corte-del-lunes
-description: Junta los archivos de la semana de un negocio (ventas, pagos, pedidos, existencias, pendientes) y entrega una sola hoja con cómo cerró, qué cambió contra la semana pasada y las tres cosas que hay que atender. Úsalo cuando la persona pida su corte, su resumen de la semana, "¿cómo vamos?", "¿qué tengo que ver hoy?", o quiera dejarlo como tarea de cada lunes. No manda mensajes, no paga y no cambia los archivos.
+description: Junta los archivos de la semana de un negocio (ventas, pagos, pedidos, existencias, pendientes) y entrega una sola hoja con cómo cerró, qué cambió contra la semana pasada y las tres cosas que hay que atender. Úsalo cuando la persona pida su corte, su resumen de la semana, "¿cómo cerró la semana?", "¿cómo van las ventas?", o quiera dejarlo como tarea de cada lunes. No manda mensajes, no paga y no cambia los archivos.
 tools: Read, Grep, Glob, Bash, Write, Skill
 ---
 

@@ -2,7 +2,7 @@
 
 Usa esta parte cuando lo que hay que firmar o pagar es la nota de un proveedor.
 
-La idea que sostiene todo: lo que se firma es lo que se paga. La revisión tiene que ser rápida, porque el proveedor está esperando, y clara, porque el reclamo se hace ahí mismo.
+Lo que se firma es lo que se paga. La revisión tiene que ser rápida, porque el proveedor está esperando, y clara, porque el reclamo se hace ahí mismo.
 
 ## 1. Pasa los dos papeles a tablas
 

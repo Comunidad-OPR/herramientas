@@ -2,7 +2,7 @@
 
 Usa esta parte con comida, pan, flores o cualquier cosa que no aguanta, cuando la pregunta es cuánto hacer o comprar para un día.
 
-La idea que sostiene todo: no cuesta lo mismo que falte a que sobre. Si una comida deja 20 pesos y tirarla quita 60, conviene preparar menos que el promedio; con un agua fresca que cuesta poco y deja mucho, conviene que sobre. El promedio solo es la respuesta cuando las dos cosas cuestan igual.
+No cuesta lo mismo que falte a que sobre. Si una comida deja 20 pesos y tirarla quita 60, conviene preparar menos que el promedio; con un agua fresca que cuesta poco y deja mucho, conviene que sobre. El promedio solo es la respuesta cuando las dos cosas cuestan igual.
 
 ## 1. Consigue los datos
 
@@ -21,7 +21,7 @@ python3 scripts/preparar.py --nombre "Guisado" --pedidas "50,62,41,55,48,60,44,5
 python3 scripts/preparar.py ARCHIVO --costos COSTOS --dia sábado
 ```
 
-`scripts/` está dentro de la carpeta de esta skill. `SALIDA` es la carpeta donde entregas archivos a la persona, nunca la de la skill. Usa el programa y no contestes con el promedio.
+`scripts/` está dentro de la carpeta de esta skill. Usa el programa y no contestes con el promedio.
 
 | Opción | Cuándo |
 |---|---|

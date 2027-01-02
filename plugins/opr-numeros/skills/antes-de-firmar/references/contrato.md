@@ -2,7 +2,7 @@
 
 Usa esta parte con contratos de renta, servicio, crédito, proveedor, trabajo o franquicia.
 
-La idea que sostiene todo: firmar es fácil y salirse es lo difícil. Casi todos leen cuánto van a pagar y nadie busca cómo se termina. Eso está en el contrato, repartido, y aquí se junta con la página para que la persona lo lea con sus ojos.
+Firmar es fácil y salirse es lo difícil. Casi todos leen cuánto van a pagar y nadie busca cómo se termina. Eso está en el contrato, repartido, y aquí se junta con la página para que la persona lo lea con sus ojos.
 
 ## 1. Consigue el contrato completo
 

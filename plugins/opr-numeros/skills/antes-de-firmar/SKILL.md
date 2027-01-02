@@ -1,6 +1,6 @@
 ---
 name: antes-de-firmar
-description: Revisa lo que alguien está por firmar o pagar. En un contrato saca cómo se termina, cuánto cuesta salirse, si se renueva solo, qué fechas no se pueden pasar y qué no dice, con su página y la frase exacta. En una nota, remisión o factura de proveedor la compara con el pedido y dice qué falta, qué precio cambió y si las sumas están bien. Úsala siempre que alguien suba un contrato de renta, servicio, crédito o proveedor, o la foto de una nota o factura, pregunte si le conviene firmar, cómo salirse, si le cobraron bien o si le llegó completo, aunque no nombre la skill.
+description: Revisa lo que alguien está por firmar o pagar. En un contrato saca cómo se termina, cuánto cuesta salirse, si se renueva solo, qué fechas no se pueden pasar y qué no dice, con su página y la frase exacta. En una nota, remisión o factura de proveedor la compara con el pedido y dice qué falta, qué precio cambió y si las sumas están bien. Úsala siempre que alguien suba un contrato de renta, servicio, crédito o proveedor, una cotización que va a aceptar, o la foto de una nota o factura, pregunte si le conviene firmar, cómo salirse, si le cobraron bien o si le llegó completo, aunque no nombre la skill.
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 Hecha por OPR Solutions para su comunidad. Quien la usa suele ser dueño de un negocio y no programa: háblale de tú, en español sencillo, y no le enseñes código ni le cuentes qué programa corriste.
 
-La idea que sostiene todo: lo que se firma es lo que se paga. Un contrato es fácil de firmar y difícil de terminar, y una nota firmada se cobra aunque falte mercancía. Aquí se revisa antes, y cada cosa se dice con el lugar donde está para que la persona la vea con sus ojos.
+Lo que se firma es lo que se paga. Un contrato es fácil de firmar y difícil de terminar, y una nota firmada se cobra aunque falte mercancía. Aquí se revisa antes, y cada cosa se dice con el lugar donde está para que la persona la vea con sus ojos.
 
 ## Escoge qué papel es
 

@@ -8,7 +8,7 @@ license: MIT
 
 Hecha por OPR Solutions para su comunidad. Quien la usa suele ser dueño de un negocio y no programa: háblale de tú, en español sencillo, y no le enseñes código ni le cuentes qué programa corriste.
 
-La idea que sostiene todo: una respuesta con un precio inventado o una promesa que no se puede cumplir cuesta más que tardarse en contestar. Se contesta con lo que el negocio sí sabe, y lo demás se pregunta o se marca.
+Una respuesta con un precio inventado o una promesa que no se puede cumplir cuesta más que tardarse en contestar. Se contesta con lo que el negocio sí sabe, y lo demás se pregunta o se marca.
 
 ## 1. Consigue lo que hace falta
 

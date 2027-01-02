@@ -8,7 +8,7 @@ license: MIT
 
 Hecha por OPR Solutions para su comunidad. Quien la usa suele ser dueño de un negocio y no programa: háblale de tú, en español sencillo, y no le enseñes código ni le cuentes qué programa corriste.
 
-La idea que sostiene todo: la IA hace diseños parecidos porque nadie le dice qué hace distinto a ese negocio, y entonces rellena con lo que le pondría a cualquiera. El diseño sale de cosas que solo ese negocio tiene.
+La IA hace diseños parecidos porque nadie le dice qué hace distinto a ese negocio, y entonces rellena con lo que le pondría a cualquiera. El diseño sale de cosas que solo ese negocio tiene.
 
 ## 1. Junta lo suyo
 

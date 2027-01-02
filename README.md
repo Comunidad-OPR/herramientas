@@ -34,7 +34,7 @@ Una **skill** es una carpeta con instrucciones que le enseña a la IA a hacer bi
 | [**Prueba tu agente**](https://github.com/Comunidad-OPR/prueba-tu-agente)<br>[Descargar](https://github.com/Comunidad-OPR/herramientas/releases/latest/download/prueba-tu-agente.zip) | Qué preguntarle a un bot antes de pagarlo, y cómo calificarlo |
 | [**Todo Seguridad**](https://github.com/Comunidad-OPR/seguridad)<br>[Descargar](https://github.com/Comunidad-OPR/herramientas/releases/latest/download/opr-seguridad.zip) | Las 3 skills y los agentes guardian y revisor |
 
-¿No sabes por cuál empezar? Haz primero la ficha con [**Conoce tu negocio**](https://github.com/Comunidad-OPR/conoce-tu-negocio). Tarda unos minutos y las que escriben por ti la aprovechan.
+¿No sabes por cuál empezar? Haz primero la ficha con [**Conoce tu negocio**](https://github.com/Comunidad-OPR/conoce-tu-negocio). Tarda unos minutos y Contesta clientes y Diseño con tu marca la usan.
 
 ## Cómo se instalan
 
@@ -42,7 +42,7 @@ Una **skill** es una carpeta con instrucciones que le enseña a la IA a hacer bi
 
 1. Toca Descargar en la tabla y no lo descomprimas.
 2. Entra a [claude.ai](https://claude.ai) desde tu computadora. En **Settings > Capabilities**, revisa que esté prendido **Code execution and file creation** (en algunas cuentas se llama **Create and edit files**).
-3. Abre **Plugins**, luego **Add** y **Upload plugin**, y sube el ZIP. Si todavía te aparece **Customize**, entra ahí a **Skills**, toca **+**, **Create skill** y **Upload a skill**.
+3. Abre **Plugins**, luego **Add** y **Upload plugin**, y sube el ZIP. Si tu menú dice **Customize**, entra ahí: **Plugins** para los paquetes, o **Skills**, **+**, **Create skill** y **Upload a skill** para una skill suelta.
 
 Después abre un chat, sube tus archivos y llámala por su nombre: *"Usa la skill pide-a-tiempo y dime qué tengo que pedir"*. También sale en la lista cuando escribes `/`.
 
@@ -54,11 +54,11 @@ Sube el ZIP a un chat nuevo junto con tus archivos y escribe:
 Abre este ZIP, lee SKILL.md y sigue sus instrucciones.
 ```
 
-Hay que subirlo en cada chat. Así probamos las doce en el plan Go el 26 de diciembre de 2026 y funcionaron; en cada página dice qué salió igual que en Claude y qué cambia. OpenAI también tiene su propia sección de Skills, pero no aparece en todas las cuentas: en la nuestra, plan Go, decía que no estaba disponible. Si en la tuya sí, entra a **Skills**, **Add** y **Upload from your computer**, y llámala con `@`.
+Hay que subirlo en cada chat. Así probamos las doce en el plan Go el 26 y 27 de diciembre de 2026 y funcionaron. Si algo cambia en una, lo dice su página. OpenAI también tiene su propia sección de Skills, pero no aparece en todas las cuentas: en la nuestra, plan Go, decía que no estaba disponible. Si en la tuya sí, entra a **Skills**, **Add** y **Upload from your computer**, y llámala con `@`.
 
 ## Los agentes
 
-Una skill la usas en un chat. Un **agente** trabaja sobre una carpeta completa, usa varias skills y te deja el resultado en un archivo. Tú lo revisas, porque ninguno manda mensajes, compra ni borra.
+Una skill la usas en un chat. Un **agente** revisa una carpeta o un documento completo y te entrega lo que encontró. Tú lo revisas, porque ninguno manda mensajes, compra ni borra.
 
 | Agente | Qué hace |
 |---|---|
@@ -91,7 +91,7 @@ codex plugin add opr-numeros@opr-solutions
 
 ## Cómo las probamos
 
-- **44 pruebas automáticas** revisan las cuentas con archivos inventados de los que ya sabíamos la respuesta: fechas revueltas, clientes escritos de dos formas, renglones cancelados. Están en [`pruebas/`](pruebas).
+- **Pruebas automáticas** revisan las cuentas con archivos inventados de los que ya sabíamos la respuesta: fechas revueltas, clientes escritos de dos formas, renglones cancelados. Están en [`pruebas/`](pruebas).
 - **26 conversaciones completas en Claude y 12 en ChatGPT** con datos inventados y trampas: un contrato que le da órdenes a la IA, una nota con una cuenta de banco nueva, una skill que roba archivos, un cliente que asegura que ya le autorizaron el descuento.
 - Los tres plugins se instalaron desde esta misma carpeta en Claude Code y en Codex.
 - **Lo que falta:** probarlas en una cuenta gratis de Claude. Usan lo que Claude dice que viene en ese plan, pero todavía no lo comprobamos nosotros.

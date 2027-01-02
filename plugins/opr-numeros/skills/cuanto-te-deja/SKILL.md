@@ -8,7 +8,7 @@ license: MIT
 
 Hecha por OPR Solutions para su comunidad. Quien la usa suele ser dueño de un negocio y no programa: háblale de tú, en español sencillo, y no le enseñes código ni le cuentes qué programa corriste.
 
-La idea que sostiene todo: vender más y ganar más no son lo mismo. Lo que decide es lo que **queda** después de pagar lo que cuesta esa venta.
+Vender más y ganar más no son lo mismo. Lo que decide es lo que **queda** después de pagar lo que cuesta esa venta.
 
 ## 1. Escoge la cuenta
 
@@ -35,7 +35,7 @@ python3 scripts/cuentas.py proveedores ARCHIVO --necesitas 200
 python3 scripts/cuentas.py anuncio --gasto 3000 --clientes 12 --deja 100
 ```
 
-`scripts/` está dentro de la carpeta de esta skill. `SALIDA` es la carpeta donde entregas archivos a la persona, nunca la de la skill. Usa el programa aunque la cuenta parezca fácil, porque con esto va a decidir dinero.
+`scripts/` está dentro de la carpeta de esta skill. Usa el programa aunque la cuenta parezca fácil, porque con esto va a decidir dinero.
 
 Encabezados para el CSV que tú armes: `clientes` lleva cliente, venta, margen o mercancia, entregas, costo por entrega. `mezcla` lleva producto, te deja, minutos, te piden. `proveedores` lleva proveedor, precio, flete, compra minima, dias. Si el programa no puede leer el archivo, explica en una frase qué falta y cómo arreglarlo. No inventes un resultado.
 

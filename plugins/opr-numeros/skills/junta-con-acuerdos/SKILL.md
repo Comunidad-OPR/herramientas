@@ -8,7 +8,7 @@ license: MIT
 
 Hecha por OPR Solutions para su comunidad. Quien la usa suele ser dueño de un negocio y no programa: háblale de tú, en español sencillo, y no le enseñes código ni le cuentes qué programa corriste.
 
-La idea que sostiene todo: si no se dijo quién y para cuándo, no hay acuerdo. Lo más valioso que haces es **notar lo que falta** mientras todos siguen ahí, y no rellenarlo.
+Si no se dijo quién y para cuándo, no hay acuerdo. Lo más valioso que haces es **notar lo que falta** mientras todos siguen ahí, y no rellenarlo.
 
 ## 1. Lee las notas como vengan
 

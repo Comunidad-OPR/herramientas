@@ -25,7 +25,14 @@ No hagas el ícono que usaría cualquiera del giro sin cambiarle nada (el foco p
 - **Las letras del archivo final van convertidas a trazos,** nunca como `<text>`, porque en otra computadora cambian. Usa una letra con licencia abierta (OFL) y anota cuál; se convierte con la librería `fontTools`. Si no tienes con qué convertirlas, entrega el SVG como borrador y dilo.
 - Antes de entregar, di que conviene buscar el nombre y la figura en el IMPI (marcanet.impi.gob.mx): tú no puedes asegurar que esté libre.
 
+## Antes de enseñarlo, saca la imagen y mírala
+
+- Al tamaño mínimo se sigue viendo **la idea**. Si lo que lo hace propio (un listón, un cordón, una costura) desaparece o parece otra cosa (resorte, empaque, monedas, roseta de premio), engruésalo o redibújalo. Di en voz alta qué es la figura sin saber el nombre; si dudas entre dos cosas, no está.
+- El reducido es el mismo dibujo con menos detalle, nunca otro dibujo.
+- Las piezas de la figura se tocan como en la vida real: lo que amarra ciñe, lo que suelda une en la esquina, sin franjas flotando.
+- El gesto principal es el mismo en todas las versiones.
+
 ## Qué se entrega
 
-SVG, y PNG si tienes con qué sacarlo (si no, dilo), con fondo transparente: principal, reducido, en negro, en blanco. Y una hoja con espacio libre alrededor, tamaño mínimo y usos que no van. En el tamaño mínimo, las mayúsculas más chicas del logo todavía miden 1.8 mm de alto impresas o 9 px en pantalla. Calcula: alto mínimo del logo = ese mínimo × alto del logo ÷ alto de esa mayúscula.
+SVG, y PNG si tienes con qué sacarlo (si no, dilo), con fondo transparente: principal, reducido, en negro, en blanco, y el símbolo solo en cuadro (foto de perfil de WhatsApp). Y una hoja con espacio libre alrededor, tamaño mínimo y usos que no van. En el tamaño mínimo, las mayúsculas más chicas del logo todavía miden 1.8 mm de alto impresas o 9 px en pantalla. Calcula: alto mínimo del logo = ese mínimo × alto del logo ÷ alto de esa mayúscula.
 - La ñ y los acentos se ven como los de la letra: la tilde de la ñ es ondulada, nunca una barra recta. Si una letra del nombre se lee mal a tamaño chico, corrígela antes de entregar.

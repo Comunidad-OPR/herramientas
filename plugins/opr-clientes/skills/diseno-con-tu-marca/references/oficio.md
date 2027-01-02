@@ -5,7 +5,7 @@
 Cada pieza tiene una cosa que se ve primero: el precio, el plato, la fecha, la cara de quien atiende. Las demás son claramente más chicas. Si todo mide parecido, nadie sabe a dónde mirar.
 
 - **Menú:** que se encuentre rápido, así que mandan los nombres y los precios.
-- **Volante o publicación:** una frase o una foto, y un dato para actuar.
+- **Volante o publicación:** una frase o una foto, y un dato para actuar. Siempre dice cómo contactar; si no dieron el número, escribe "WhatsApp: número por confirmar" en su lugar (es la única marca de faltante que se ve en la pieza). El logo va a por lo menos el doble de su tamaño mínimo y ningún dibujo se encima con las letras.
 - **Página:** qué vendes, dónde y el botón, sin bajar.
 - **Cotización:** qué incluye, cuánto y hasta cuándo vale.
 
